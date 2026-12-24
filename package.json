@@ -1,0 +1,32 @@
+{
+  "name": "kakei-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "dependencies": {
+    "hono": "^5.0.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.4",
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "scripts": {
+    "dev": "npm run db:migrate && vite",
+    "build": "vite build",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "types": "wrangler types",
+    "typecheck": "wrangler types --check && tsc",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run build"
+  }
+}

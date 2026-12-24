@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.wrangler/
+coverage/
+*.log
+.DS_Store
+
+# 秘密情報(ひな形の *.example だけ共有する)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# 個人用の設定・DBの書き出し
+.claude/settings.local.json
+CLAUDE.local.md
+backups/
+*.sqlite
