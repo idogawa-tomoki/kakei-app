@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# このCIに必要なのはコードの読み取りだけ
+permissions:
+  contents: read
+
+# 同じPRに新しいpushがあれば、古い実行は止める
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci-required:
+    # Rulesetの必須チェックがこの名前を参照する。変えるときはRulesetも直す
+    name: CI Required
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      # 外部のActionは、差し替えを防ぐためコミットSHAで固定する
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: 型検査
+        run: npm run typecheck
+      - name: テスト
+        run: npm test
+      - name: ビルド
+        run: npm run build
+      - name: 依存ライブラリの脆弱性(重大なものだけ)
+        run: npm audit --audit-level=high
