@@ -28,5 +28,8 @@
     "typecheck": "wrangler types --check && tsc",
     "test": "vitest run",
     "check": "npm run typecheck && npm test && npm run build"
+  },
+  "overrides": {
+    "ws": "8.23.4"
   }
 }
