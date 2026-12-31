@@ -26,7 +26,9 @@
     "db:migrate": "wrangler d1 migrations apply DB --local",
     "types": "wrangler types",
     "typecheck": "wrangler types --check && tsc",
-    "test": "vitest run",
+    "test": "vitest run && npm run test:hooks",
+    "test:hooks": "node --test test/hooks/pre-push.mjs",
+    "prepare": "git config core.hooksPath .githooks || true",
     "check": "npm run typecheck && npm test && npm run build"
   },
   "overrides": {
