@@ -19,6 +19,8 @@
 | 全検証(型検査・テスト・ビルド) | `npm run check` |
 | `wrangler.jsonc` を変えた後の型生成 | `npm run types` |
 
+`git push` のたびに全検証が自動で動き、失敗するとpushが止まる(`.githooks/pre-push`)。`npm install` で有効になる。
+
 ## 必要なときに読む
 
 - 機能を追加・変更する前: `docs/spec/PRODUCT.md`
@@ -26,4 +28,4 @@
 
 ## コードの場所
 
-- `src/` 画面(React) / `worker/` API(Hono) / `migrations/` DB定義 / `test/` APIテスト
+- `src/` 画面(React) / `worker/` API(Hono) / `migrations/` DB定義 / `test/` APIテスト・フックのテスト

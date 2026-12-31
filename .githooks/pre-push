@@ -1,0 +1,33 @@
+#!/bin/sh
+# pushの前に全検証を行い、失敗したらpushを止める。
+# npm install のときに package.json の prepare がこのフォルダを有効にする。
+
+zero=0000000000000000000000000000000000000000
+head=$(git rev-parse HEAD)
+needs_check=no
+
+# 標準入力の各行: <手元の名前> <手元のコミット> <送り先の名前> <送り先のコミット>
+while read -r local_ref local_sha remote_ref remote_sha; do
+  # ブランチの削除では、検証するコードがない
+  [ "$local_sha" = "$zero" ] && continue
+  needs_check=yes
+  if [ "$(git rev-parse "$local_sha^{commit}")" != "$head" ]; then
+    echo "pre-push: $local_ref は今開いているコミットと違うため、検証できません。切り替えてからpushしてください。" >&2
+    exit 1
+  fi
+done
+
+[ "$needs_check" = no ] && exit 0
+
+# コミットし忘れがあると、送る内容とは違うコードを検証してしまう
+if [ -n "$(git status --porcelain)" ]; then
+  echo "pre-push: コミットしていない変更があります。コミットするか退避してからpushしてください。" >&2
+  git status --short >&2
+  exit 1
+fi
+
+echo "pre-push: 全検証(npm run check)を実行します" >&2
+if ! npm run check </dev/null >&2; then
+  echo "pre-push: 検証に失敗したため、pushを止めました。" >&2
+  exit 1
+fi
